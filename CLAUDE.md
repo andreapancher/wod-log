@@ -1,8 +1,8 @@
 # WOD Log – agent instructions
 
-The master instruction file for this repository. Only Claude Code works here, so there is no `AGENTS.md`; if another agent (Codex, Cursor) joins, move this file to `AGENTS.md` and leave a `CLAUDE.md` whose first line is `@AGENTS.md`.
+Master instructions. Only Claude Code works here, so there is no `AGENTS.md`; if another agent joins, move this file there and leave a `CLAUDE.md` whose first line is `@AGENTS.md`.
 
-Two sections. **Section 1 is how we build** (stack, rules, what opens when). **Section 2 is this app** (what it is, decisions, status, ideas). Section 1 wins on mechanics, Section 2 on product. When this file is silent, the installed skills' defaults apply; when they are silent too, decide and say so in the summary. **When an installed skill or library default conflicts with this file, this file wins.** Before every new task, find your moment in § 1.5 and open what its row names.
+**Section 1 is how we build; Section 2 is this app.** Section 1 wins on mechanics, Section 2 on product. When this file is silent, the installed skills' defaults apply; when they are silent too, decide and say so in the summary. **When an installed skill or library default conflicts with this file, this file wins.** **The plan the owner follows is `docs/guide.md`** (in Italian): days, steps and checkboxes. Before every new task, find your moment in § 1.5 and open what its row names.
 
 ---
 
@@ -12,19 +12,20 @@ Two sections. **Section 1 is how we build** (stack, rules, what opens when). **S
 
 **React + Vite + TypeScript + Tailwind CSS v4 (via `@tailwindcss/vite`). Saved data lives only in the browser's `localStorage`.**
 
-- **Never add Next.js, Supabase, Clerk, a backend, a database, an API, accounts or login.** This holds even when an installed skill assumes them (`app-stack` is written for Next.js + Supabase + Clerk): take its method, never its stack. `npm run check` fails if `package.json` lists one (`scripts/check-stack.mjs`). (owner, 2026-11-22: the stack stays as it is, as a fixed rule)
+- **Never add Next.js, Supabase, Clerk, a backend, a database, an API, accounts or login.** This holds even when an installed skill such as `app-stack` assumes them: take its method, never its stack. `npm run check` fails if `package.json` lists one (`scripts/check-stack.mjs`). (owner, 2026-11-22: the stack stays as it is, as a fixed rule)
+- **Hosting: Vercel, as a static site**, connected at Days 13-14 of `docs/guide.md`; from then every push to `main` goes live. (owner's guide, 2026-11-18: "Il deploy è su Vercel. Non cambiarlo.")
 - **Changing the stack is an owner decision:** propose it, and only after the owner's yes record it, dated, in § 2.4 before touching code.
 - **Mobile-first:** design for the phone screen first, then larger screens; buttons and inputs large and easy to tap. (owner, 2026-11-18)
 - **Simple, readable code:** prefer clear solutions over clever ones; add a library only when it is really needed, and name it in the summary. The owner is not an experienced developer. (owner, 2026-11-18)
 
 ## 1.2 Checks
 
-- **`npm run check` is the gate:** lint, type-check and build, the stack check, and the word budget of this file (`budgets.json`, checked by `scripts/check_budgets.py`). Run it before proposing a commit; read the exit code, not a summary of it.
+- **`npm run check` is the gate:** lint, type-check and build, the stack check, and this file's word budget (`budgets.json`, `scripts/check_budgets.py`). Run it before proposing a commit; read the exit code, not a summary of it.
 - No automated tests yet. A behaviour change is checked in the browser at phone width (375 px) with no console errors, and the summary says so.
 
 ## 1.3 Owner's choices and installed packs
 
-Skill defaults apply, except where the owner said otherwise. **Precedence: the owner's instruction in the current session > this file > user-level instructions > skill defaults.**
+**Precedence: the owner's instruction in the current session > this file > user-level instructions > skill defaults.**
 
 - **Explain each step briefly, in plain language;** reply in the language the owner writes in. This replaces the skills' "no play-by-play" rule. (owner, 2026-11-18: "spiegami brevemente ogni passo")
 - **English only:** all documents, code comments, commit messages and on-screen app text are in English, even when the conversation is in Italian. (owner, 2026-11-18)
@@ -49,10 +50,9 @@ At the start of every new task, find the moment you are in (several can hold at 
 
 | When you are… | The rule that applies | Open |
 |---|---|---|
-| starting a session, or asked "what's next" / "where are we" | Status is § 2.5; deferred work is § 2.6 | § 2.5 · § 2.6 |
-| proposing what to build, or "is this worth building" | Research and propose; the owner decides, then the decision goes in § 2.4 | the `product:propose` skill · § 2.4 |
-| choosing between product options, or reopening one | An earlier decision may already have weighed them; record the new one dated, with the options and why | § 2.4 |
-| building a feature or changing behaviour | Mobile-first; stay inside the fixed stack; `npm run check` before proposing a commit | § 1.1 · § 1.2 |
+| starting a session, or asked "what's next" / "where are we" | Find the current day in the guide and do only that step; status is § 2.5, deferred work § 2.6 | `docs/guide.md` · § 2.5 · § 2.6 |
+| deciding what to build, or choosing between product options | The owner decides: never run `product:propose` (owner's guide, 2026-11-18). An earlier § 2.4 entry may already have weighed the options; record each new one dated, with the options and why | § 2.4 · `docs/guide.md` (Days 2-4) |
+| building a feature or changing behaviour | One guide task per session; mobile-first; stay inside the fixed stack; `npm run check` before proposing a commit | `docs/guide.md` (Days 5-12) · § 1.1 · § 1.2 |
 | designing a screen, or a mock of one | Large tap targets; design for 375 px first | the `app-stack:ui-design` skill (method only, § 1.1 wins) |
 | **adding a dependency** (`npm install …`) | Next.js, Supabase, Clerk, a backend, a database and login libraries are forbidden; anything else only when really needed | § 1.1 · `scripts/check-stack.mjs` |
 | reading or writing saved data | `localStorage` only; it lives on one device and is lost when the browser's site data is cleared | § 1.1 · § 2.3 |
@@ -77,7 +77,7 @@ A mobile-first web app where a CrossFit or Hyrox athlete logs a PR (personal rec
 ## 2.2 Users and scope
 
 - **User:** one athlete, on their own phone. No accounts: whoever opens the app on that device owns the data.
-- **Not in scope:** login, accounts, sync between devices, a backend or cloud storage.
+- **Not in scope:** login, accounts, sync between devices, a backend or cloud storage; for v0.1 also a photo of the whiteboard, a pro version, a native app (owner's guide).
 
 ## 2.3 Constraints that shape the data
 
@@ -91,9 +91,9 @@ _None yet._
 
 ## 2.5 Status
 
-- **Stage:** setup done (React + Vite + TypeScript + Tailwind, English start screen, skill packs installed). Next: the first feature, logging a PR.
-- **Live:** not deployed anywhere; the code is on GitHub (`andreapancher/wod-log`, public).
-- **Waiting on:** the owner, to define the first feature.
+- **Stage:** Day 1 setup and the skill install are done. Next: Days 2-4, discovery by the owner; build sessions follow. Full plan: `docs/guide.md`.
+- **Live:** not deployed (Vercel comes at Days 13-14); the code is on GitHub (`andreapancher/wod-log`, public).
+- **Waiting on:** the owner: discovery and the three product decisions for § 2.4.
 
 ## 2.6 v0.2 ideas
 
